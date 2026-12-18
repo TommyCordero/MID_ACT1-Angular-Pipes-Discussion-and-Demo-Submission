@@ -1,0 +1,100 @@
+<body>
+    <h2>Angular Pipes Demo</h2>
+
+<div class="demo">
+  <h3>1. Date pipe</h3>
+  <p class="desc">Formats a Date, timestamp, or ISO string into readable text.</p>
+  Without a pipe :- {{ presentDate }} <br />
+  Today's date :- {{ presentDate | date }}
+</div>
+
+<div class="demo">
+  <h3>2. Parameters in date</h3>
+  <p class="desc">The date pipe accepts a preset (shortDate, fullDate) or a custom format string like 'MMM d, y'.</p>
+  This is a short date :- {{ presentDate | date:'shortDate' }} <br />
+  This line shows the full date :- {{ presentDate | date:'fullDate' }} <br />
+  This will show a formatted date :- {{ presentDate | date:'MMM d, y (EEEE)' }} <br />
+  This indicates the hours and minutes :- {{ presentDate | date:'h:mm a' }} <br />
+  Prepared by :- Tommy Cordero
+</div>
+
+<div class="demo">
+  <h3>3. Chained pipes</h3>
+  <p class="desc">Several pipes can be joined with |. They run left to right, and each one receives the previous result.</p>
+  Date with uppercase :- {{ presentDate | date:'fullDate' | uppercase }} <br />
+  Date with lowercase :- {{ presentDate | date:'medium' | lowercase }}
+</div>
+
+<div class="demo">
+  <h3>4. Async pipe</h3>
+  <p class="desc">Subscribes to an Observable or Promise, shows its latest value, and unsubscribes automatically when the component is destroyed.</p>
+  Seconds changing in Time :- {{ time$ | async | date:'mediumTime' }}
+</div>
+
+<div class="demo">
+  <h3>5. Currency pipe</h3>
+  <p class="desc">Formats a number as money using a currency code, symbol style, and optional digit format.</p>
+  <p>Default (USD) :- {{ price | currency }}</p>
+  <p>Indian Rupee :- {{ price | currency:'INR' }}</p>
+  <p>Philippine Peso :- {{ price | currency:'PHP':'symbol-narrow' }}</p>
+  <p>Currency code :- {{ price | currency:'PHP':'code' }}</p>
+  <p>No decimals :- {{ price | currency:'PHP':'symbol-narrow':'1.0-0' }}</p>
+  <p>Japanese Yen :- {{ price | currency:'JPY' }}</p>
+  <p>Euro :- {{ price | currency:'EUR' }}</p>
+</div>
+
+<div class="demo">
+  <h3>6. Slice pipe</h3>
+  <p class="desc">Returns part of an array or string. The start index is inclusive, the end index is exclusive, and negatives count from the end.</p>
+  <p>All fruits :- {{ fruits }}</p>
+  <p>Start index :- {{ fruits | slice:2 }}</p>
+  <p>Start and end index :- {{ fruits | slice:1:4 }}</p>
+  <p>Negative index :- {{ fruits | slice:-2 }}</p>
+  <p>Negative start and end index :- {{ fruits | slice:-4:-2 }}</p>
+</div>
+
+<div class="demo">
+  <h3>7. Decimal pipe</h3>
+  <p class="desc">Formats a number with grouping and control over integer and decimal digits (minInt.minFrac-maxFrac).</p>
+  <p>{{ decimalNum1 | number }}</p>
+  <p>{{ decimalNum2 | number }}</p>
+  <p>Apply formatting :- {{ decimalNum1 | number:'3.1' }}</p>
+  <p>Apply formatting :- {{ decimalNum1 | number:'2.1-4' }}</p>
+  <p>Four decimals :- {{ decimalNum2 | number:'1.4-4' }}</p>
+  <p>No decimals :- {{ decimalNum2 | number:'2.0-0' }}</p>
+</div>
+
+<div class="demo">
+  <h3>8. More built-in pipes</h3>
+<p class="desc">percent multiplies a number by 100 and adds a % sign, titlecase capitalizes each word, and json converts an object to formatted JSON text for debugging.</p>
+  <p>Passing rate :- {{ passingRate | percent }}</p>
+  <p>Passing rate (1 decimal) :- {{ passingRate | percent:'1.1-1' }}</p>
+  <p>Student name :- {{ student.name | titlecase }}</p>
+  <pre>{{ student | json }}</pre>
+</div>
+
+<div class="demo">
+  <h3>9. KeyValue pipe</h3>
+  <p class="desc">Turns an object into a list of key/value pairs so you can loop over it with &#64;for. Keys are sorted alphabetically by default.</p>
+  <ul>
+    @for (item of student | keyvalue; track item.key) {
+      <li>{{ item.key }} :- {{ item.value }}</li>
+    }
+  </ul>
+</div>
+
+<div class="demo">
+  <h3>10. I18nPlural pipe</h3>
+  <p class="desc">Picks a message based on a number, so you get "1 item" vs "5 items". The # symbol is replaced by the number.</p>
+  <p>0 :- {{ 0 | i18nPlural:itemMap }}</p>
+  <p>1 :- {{ 1 | i18nPlural:itemMap }}</p>
+  <p>{{ itemCount }} :- {{ itemCount | i18nPlural:itemMap }}</p>
+</div>
+
+<div class="demo">
+  <h3>11. I18nSelect pipe</h3>
+  <p class="desc">Picks text based on a string value, such as he / she / they. If the value isn't in the map, the <code>other</code> entry is used.</p>
+  <p>{{ gender }} :- {{ gender | i18nSelect:pronounMap }}</p>
+</div>
+
+</body>
